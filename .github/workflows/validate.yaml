@@ -10,7 +10,7 @@ jobs:
   validate:
     name: Validate
     runs-on: ubuntu-latest
-    container: node:16
+    container: node:24
     steps:
       - uses: actions/checkout@v3
-      - run: cd deploy && npm install --save=false && node bin/lint.js
+      - run: cd deploy && npm install --save=false && node bin/lint.js && npm test
