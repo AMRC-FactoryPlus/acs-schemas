@@ -31,6 +31,41 @@ properties:
         patternProperties:
           ^[A-Za-z0-9_]+$:
             $ref: urn:uuid:8853aa15-2228-4309-b98e-e086cefbc72c
+  Node Control:
+    description: Commands the Edge Agent answers.
+    type: object
+    properties:
+      Rebirth:
+        allOf:
+          - $ref: urn:uuid:b16275f1-e443-4c41-a482-fcbdfbd20769
+          - properties:
+              Sparkplug_Type:
+                enum:
+                  - Boolean
+              Documentation:
+                default: Write true to make the agent publish a new NBIRTH and a DBIRTH for every device that is up.
+              Record_To_Historian:
+                default: false
+      Reload Edge Agent Config:
+        allOf:
+          - $ref: urn:uuid:b16275f1-e443-4c41-a482-fcbdfbd20769
+          - properties:
+              Sparkplug_Type:
+                enum:
+                  - Boolean
+              Documentation:
+                default: Write true to make the agent stop, read its configuration from the ConfigDB again and start again with it.
+              Record_To_Historian:
+                default: false
+      Payload Compression:
+        allOf:
+          - $ref: urn:uuid:b16275f1-e443-4c41-a482-fcbdfbd20769
+          - properties:
+              Sparkplug_Type:
+                enum:
+                  - Boolean
+              Documentation:
+                default: Whether the agent compresses its Sparkplug payloads, from compressPayload in its configuration.
 required:
   - Schema_UUID
   - Instance_UUID
